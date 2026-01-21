@@ -27,7 +27,7 @@ def predict_loan_approval(dependents,education,self_emp,income,loan_amt,loan_ter
     'commercial_assets_value', 'luxury_assets_value', 'bank_asset_value']
     )
     prediction = model.predict(input_df)
-    return  "Your loan is " + ("Approved" if prediction[0]==1 else "Not Approved")
+    return  "Your loan is " + prediction[0]
 
 # Define Gradio interface   
 inputs =[
@@ -53,4 +53,4 @@ app = gr.Interface(
 )
 
 # Run the app
-app.launch()
+app.launch(share=True)
